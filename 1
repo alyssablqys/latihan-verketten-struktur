@@ -1,0 +1,19 @@
+#include<iostream>
+using namespace std;
+
+struct Node
+{
+	int alter;
+	Node* next;
+};
+
+int main()
+{
+	Node* head = NULL;
+	head = new Node;
+
+	head->alter = 21;
+	head->next = NULL;
+
+	cout << "Alter des Studenten: " << head->alter;
+}
