@@ -1,0 +1,29 @@
+#include<iostream>
+using namespace std;
+
+struct Node
+{
+	int alter;
+	Node* next;
+};
+
+int main()
+{
+	Node* head = NULL;
+
+	head = new Node;
+	head->alter = 21;
+
+	Node* temp = NULL;//temporary
+	temp = new Node;
+	temp->alter = 25;
+
+	head->next = temp;//connect the nodes
+	temp->next = NULL;
+
+	cout << head->alter << endl;
+	cout << head->next->alter << endl;
+
+	delete temp;
+	delete head;
+}
