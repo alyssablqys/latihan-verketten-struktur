@@ -1,0 +1,39 @@
+#include<iostream>
+using namespace std;
+
+struct Node
+{
+	int alter;
+	Node* next;
+};
+
+int main()
+{
+	Node* head = NULL;// node 1
+	head = new Node;
+	head->alter = 18;//einfugen des elements fur node 1
+
+	Node* head2 = NULL;//node 2
+	head2 = new Node;
+	head2->alter = 23;//einfugen des element fur node 2
+
+	head->next = head2;// original sequence
+	head2->next = NULL;
+
+	Node* ptr = head; // adding a temporary pointer
+	while (ptr->next != NULL)
+	{
+		ptr = ptr->next;
+	}
+
+	ptr->next = new Node;// connects new node to the previous node
+	ptr = ptr->next;
+
+	ptr->alter = 20;// connect new node to the existing node
+	ptr->next=head2;
+	
+
+	cout << "Student 1: " << head->alter << endl;
+	cout << "Student 2: " << head->next->alter << endl;
+	cout << "Student 3: " << head->next->next->alter << endl;
+}
